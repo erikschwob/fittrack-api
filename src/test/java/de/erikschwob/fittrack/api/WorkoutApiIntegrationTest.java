@@ -103,7 +103,7 @@ class WorkoutApiIntegrationTest {
     void seedExercisesAreAvailable() throws Exception {
         mvc.perform(get("/api/exercises").param("muscleGroup", "CHEST"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[?(@.name=='Bench Press')]").exists());
+                .andExpect(jsonPath("$.items[?(@.name=='Bench Press')]").exists());
     }
 
     private long createExercise(String body) throws Exception {

@@ -2,10 +2,10 @@ package de.erikschwob.fittrack.service;
 
 import de.erikschwob.fittrack.model.BodyMetric;
 import de.erikschwob.fittrack.repository.BodyMetricRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @Transactional
@@ -18,8 +18,8 @@ public class BodyMetricService {
     }
 
     @Transactional(readOnly = true)
-    public List<BodyMetric> findAll() {
-        return metrics.findAll(org.springframework.data.domain.Sort.by("measuredOn").descending());
+    public Page<BodyMetric> find(Pageable paging) {
+        return metrics.findAll(paging);
     }
 
     /**

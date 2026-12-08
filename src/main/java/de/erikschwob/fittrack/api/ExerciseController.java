@@ -2,11 +2,16 @@ package de.erikschwob.fittrack.api;
 
 import de.erikschwob.fittrack.api.dto.ExerciseDtos.CreateExerciseRequest;
 import de.erikschwob.fittrack.api.dto.ExerciseDtos.ExerciseResponse;
+import de.erikschwob.fittrack.api.dto.PageResponse;
 import de.erikschwob.fittrack.model.MuscleGroup;
 import de.erikschwob.fittrack.service.ExerciseService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,8 +22,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/exercises")
@@ -33,8 +36,12 @@ public class ExerciseController {
 
     @GetMapping
     @Operation(summary = "List exercises", description = "Optionally filtered by muscle group")
-    public List<ExerciseResponse> list(@RequestParam(required = false) MuscleGroup muscleGroup) {
-        return service.findAll(muscleGroup).stream().map(ExerciseResponse::from).toList();
+    public PageResponse<ExerciseResponse> list(
+            @RequestParam(required = false) MuscleGroup muscleGroup,
+            @RequestParam(defaultValue = "0") @Min(0) @Max(1_000_000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+        PageRequest paging = PageRequest.of(page, size, Sort.by("id"));
+        return PageResponse.from(service.find(muscleGroup, paging), ExerciseResponse::from);
     }
 
     @GetMapping("/{id}")

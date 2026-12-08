@@ -5,12 +5,14 @@ import de.erikschwob.fittrack.model.Workout;
 import de.erikschwob.fittrack.model.WorkoutSet;
 import de.erikschwob.fittrack.repository.ExerciseRepository;
 import de.erikschwob.fittrack.repository.WorkoutRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.List;
 
 @Service
 @Transactional
@@ -35,11 +37,21 @@ public class WorkoutService {
     }
 
     @Transactional(readOnly = true)
-    public List<Workout> find(LocalDate from, LocalDate to) {
-        if (from != null && to != null) {
-            return workouts.findWithSetsBetween(from, to);
+    public Page<Workout> find(LocalDate from, LocalDate to, Pageable paging) {
+        Specification<Workout> filter = Specification.where(null);
+        if (from != null) {
+            filter = filter.and((w, query, cb) -> cb.greaterThanOrEqualTo(w.get("performedOn"), from));
         }
-        return workouts.findAllWithSets();
+        if (to != null) {
+            filter = filter.and((w, query, cb) -> cb.lessThanOrEqualTo(w.get("performedOn"), to));
+        }
+
+        Page<Workout> page = workouts.findAll(filter, paging);
+        if (page.hasContent()) {
+            // initializes the sets of the already managed workouts on this page
+            workouts.fetchSets(page.getContent());
+        }
+        return page;
     }
 
     /**

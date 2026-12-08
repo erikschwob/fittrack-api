@@ -144,7 +144,7 @@ is usable immediately.
 | `GET`    | `/api/exercises` | List exercises (optional `?muscleGroup=`) |
 | `GET`    | `/api/exercises/{id}` | Get one exercise |
 | `POST`   | `/api/exercises` | Create an exercise |
-| `GET`    | `/api/workouts` | List workouts (optional `?from=&to=`) |
+| `GET`    | `/api/workouts` | List workouts (optional `?from=` and/or `&to=`) |
 | `GET`    | `/api/workouts/{id}` | Get a workout with all its sets |
 | `POST`   | `/api/workouts` | Create a workout |
 | `DELETE` | `/api/workouts/{id}` | Delete a workout and its sets |
@@ -153,6 +153,15 @@ is usable immediately.
 | `GET`    | `/api/stats/volume?from=&to=` | Training volume per muscle group |
 | `GET`    | `/api/body-metrics` | List body metrics |
 | `POST`   | `/api/body-metrics` | Record a body metric (one per day) |
+
+### Pagination
+
+The exercise, workout and body-metric lists accept `?page=` (zero-based, default `0`)
+and `?size=` (1–100, default `20`) and return:
+
+```json
+{ "items": [], "page": 0, "size": 20, "totalItems": 0, "totalPages": 0 }
+```
 
 ### End-to-end example
 
@@ -243,7 +252,7 @@ CPU, DB pool usage and uptime.
 - [x] Prometheus + Grafana dashboard
 - [ ] Authentication (Spring Security + JWT) and per-user data isolation
 - [ ] Helm chart packaging the k8s manifests
-- [ ] Pagination on list endpoints
+- [x] Pagination on list endpoints
 - [ ] 1RM progression endpoint (time series per exercise)
 
 ---
@@ -254,7 +263,6 @@ CPU, DB pool usage and uptime.
   global. This is the next roadmap item.
 - **Demo credentials.** The compose/k8s database passwords are placeholders, not
   secrets management.
-- **No pagination.** List endpoints return everything; fine at demo scale.
 
 These are deliberate, documented scope cuts — not oversights.
 
