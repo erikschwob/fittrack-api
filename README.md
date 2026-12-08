@@ -150,6 +150,7 @@ is usable immediately.
 | `DELETE` | `/api/workouts/{id}` | Delete a workout and its sets |
 | `POST`   | `/api/workouts/{id}/sets` | Append a set (set number auto-assigned) |
 | `GET`    | `/api/stats/personal-records` | Best estimated 1RM per strength exercise |
+| `GET`    | `/api/stats/progression?exerciseId=` | Estimated 1RM per training day for one strength exercise |
 | `GET`    | `/api/stats/volume?from=&to=` | Training volume per muscle group |
 | `GET`    | `/api/body-metrics` | List body metrics |
 | `POST`   | `/api/body-metrics` | Record a body metric (one per day) |
@@ -253,7 +254,7 @@ CPU, DB pool usage and uptime.
 - [ ] Authentication (Spring Security + JWT) and per-user data isolation
 - [ ] Helm chart packaging the k8s manifests
 - [x] Pagination on list endpoints
-- [ ] 1RM progression endpoint (time series per exercise)
+- [x] 1RM progression endpoint (time series per exercise)
 
 ---
 

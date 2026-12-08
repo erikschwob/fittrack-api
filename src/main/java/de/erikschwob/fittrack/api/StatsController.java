@@ -1,6 +1,7 @@
 package de.erikschwob.fittrack.api;
 
 import de.erikschwob.fittrack.service.MuscleVolume;
+import de.erikschwob.fittrack.service.OneRepMaxPoint;
 import de.erikschwob.fittrack.service.PersonalRecord;
 import de.erikschwob.fittrack.service.StatsService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -30,6 +31,13 @@ public class StatsController {
             description = "Estimated via the Epley formula: weight × (1 + reps/30)")
     public List<PersonalRecord> personalRecords() {
         return service.personalRecords();
+    }
+
+    @GetMapping("/progression")
+    @Operation(summary = "Estimated one-rep max of a strength exercise over time",
+            description = "One data point per training day (the best set of that day), oldest first")
+    public List<OneRepMaxPoint> progression(@RequestParam Long exerciseId) {
+        return service.progression(exerciseId);
     }
 
     @GetMapping("/volume")

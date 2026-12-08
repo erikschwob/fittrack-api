@@ -2,6 +2,7 @@ package de.erikschwob.fittrack.api;
 
 import de.erikschwob.fittrack.service.DuplicateException;
 import de.erikschwob.fittrack.service.NotFoundException;
+import de.erikschwob.fittrack.service.UnsupportedExerciseException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -26,6 +27,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DuplicateException.class)
     public ProblemDetail handleDuplicate(DuplicateException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    @ExceptionHandler(UnsupportedExerciseException.class)
+    public ProblemDetail handleUnsupportedExercise(UnsupportedExerciseException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

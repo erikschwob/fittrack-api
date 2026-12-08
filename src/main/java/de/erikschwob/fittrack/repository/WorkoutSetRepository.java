@@ -20,6 +20,15 @@ public interface WorkoutSetRepository extends JpaRepository<WorkoutSet, Long> {
     @Query("select s from WorkoutSet s join fetch s.exercise e where e.category = :category")
     List<WorkoutSet> findByCategoryWithExercise(@Param("category") ExerciseCategory category);
 
+    /** All sets of one exercise in chronological order, joined with their workout for the date. */
+    @Query("""
+            select s from WorkoutSet s
+            join fetch s.workout w
+            where s.exercise.id = :exerciseId
+            order by w.performedOn, s.id
+            """)
+    List<WorkoutSet> findByExerciseWithWorkout(@Param("exerciseId") Long exerciseId);
+
     /**
      * Aggregated training volume (Σ weight × reps) per muscle group within a date
      * range. Pushed down to SQL — both PostgreSQL and H2 evaluate this natively.
